@@ -6,6 +6,13 @@ import axios from 'axios';
 
 const api = axios.create({ baseURL: '/api' });
 
+// attach token automatically when available
+api.interceptors.request.use((cfg) => {
+  const token = localStorage.getItem('token');
+  if (token) cfg.headers = { ...cfg.headers, Authorization: `Bearer ${token}` };
+  return cfg;
+});
+
 function HomePage() {
   const [content, setContent] = useState({});
 

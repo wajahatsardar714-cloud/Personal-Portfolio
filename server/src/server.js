@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import authRoutes from './routes/authRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
+import imageRoutes from './routes/imageRoutes.js';
 import { setDbReady } from './utils/store.js';
 
 dotenv.config();
@@ -21,6 +22,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/content', contentRoutes);
+app.use('/api/images', imageRoutes);
 
 mongoose
   .connect(mongoUri)
